@@ -17,6 +17,10 @@ table Recipients
 		formatString: #,0
 		lineageTag: 7f7e8831-c598-4c1c-b332-f89dfcf3f337
 
+	measure 'Delivery Failures' = COALESCE(CALCULATE(COUNTROWS(Recipients), Recipients[RecipientStatus] = "autoresponded"), 0)
+		formatString: #,0
+		lineageTag: 3e9b7c54-8a21-4f6d-b05e-91c47d2a6f83
+
 	column AccountId
 		dataType: string
 		lineageTag: f6f8a1e7-5552-4491-93b5-2abd15034939

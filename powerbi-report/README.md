@@ -16,6 +16,8 @@ The originally hand-authored files needed three fixes before Desktop would load 
 
 The visual-by-visual guide below is kept as reference documentation of the report's content; it is no longer needed as a fallback.
 
+**2026-11-28 addition (pending Desktop re-verification):** a sixth visual on Recipients & Audit — the "Delivery Failures & Declines" table (bounced/declined recipients, see the page reference below) — plus the `Recipients[Delivery Failures]` measure. The existing Recipient Details table was shrunk (height 680 → 400) to make room. Not yet in the screenshots; needs one open-and-refresh in Desktop to confirm.
+
 ## Theming & screenshots
 
 Two custom themes are registered under `DocuSignReport.Report/StaticResources/RegisteredResources/`; the active one is set in `report.json` → `themeCollection.customTheme`:
@@ -83,6 +85,7 @@ Rendered in Power BI Desktop (2026-11-24, live Demo-account data):
 - 2 **Card** visuals: `Recipients[Declined Recipients]`, `Recipients[Avg Recipient Turnaround Hours]`.
 - **Bar chart**: Axis = `Envelope Audit Events[Action]`, Values = `Envelope Audit Events[Total Audit Events]`.
 - **Table**: `Recipients[RecipientName, RecipientType, RecipientStatus, AuthenticationMethod, CompletionHours]`.
+- **Table** "Delivery Failures & Declines": `Recipients[RecipientName, RecipientEmail, RecipientStatus, DeclineReason]` + `Envelopes[EmailSubject]`, visual-level filter `RecipientStatus IN ("autoresponded", "declined")` — surfaces bounced emails (DocuSign's red "Delivery failure" state) and declines so ops can fix them via the envelope's Correct action. Companion measure: `Recipients[Delivery Failures]`.
 
 ### Page 3 — Templates, Custom Fields & Accounts
 - **Slicer**: `Accounts[AccountName]`.

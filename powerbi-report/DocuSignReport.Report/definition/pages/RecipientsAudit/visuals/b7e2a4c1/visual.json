@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b7e2a4c1",
+  "position": {
+    "x": 700,
+    "y": 440,
+    "z": 0,
+    "height": 260,
+    "width": 560,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Recipients"
+                    }
+                  },
+                  "Property": "RecipientName"
+                }
+              },
+              "queryRef": "Recipients.RecipientName",
+              "nativeQueryRef": "RecipientName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Recipients"
+                    }
+                  },
+                  "Property": "RecipientEmail"
+                }
+              },
+              "queryRef": "Recipients.RecipientEmail",
+              "nativeQueryRef": "RecipientEmail"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Recipients"
+                    }
+                  },
+                  "Property": "RecipientStatus"
+                }
+              },
+              "queryRef": "Recipients.RecipientStatus",
+              "nativeQueryRef": "RecipientStatus"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Recipients"
+                    }
+                  },
+                  "Property": "DeclineReason"
+                }
+              },
+              "queryRef": "Recipients.DeclineReason",
+              "nativeQueryRef": "DeclineReason"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Envelopes"
+                    }
+                  },
+                  "Property": "EmailSubject"
+                }
+              },
+              "queryRef": "Envelopes.EmailSubject",
+              "nativeQueryRef": "EmailSubject"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Delivery Failures & Declines'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b7e2a4c1f1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Recipients"
+              }
+            },
+            "Property": "RecipientStatus"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "Recipients",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "r"
+                          }
+                        },
+                        "Property": "RecipientStatus"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'autoresponded'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'declined'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
